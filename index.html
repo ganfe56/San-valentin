@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Georgia',serif;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+/* ===== CORAZONES ===== */
+.heart{
+    position:absolute;
+    animation:float 10s linear infinite;
+    opacity:.6;
+}
+@keyframes float{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
+}
+
+/* ===== PANTALLAS ===== */
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:opacity 1s, transform 1s;
+}
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(1.1);
+}
+
+/* ===== BOTÓN ===== */
+.btn{
+    padding:14px 35px;
+    border:none;
+    border-radius:35px;
+    font-size:18px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(135deg,#ff4b7d,#e91e63,#ff4b7d);
+    background-size:300%;
+    animation:pulse 2s infinite, gradient 4s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+    100%{transform:scale(1)}
+}
+@keyframes gradient{
+    from{background-position:0%}
+    to{background-position:100%}
+}
+
+/* ===== INTRO ===== */
+.intro-box{
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.3);
+}
+.intro-text{
+    min-height:90px;
+    font-size:18px;
+    color:#444;
+}
+
+/* ===== SOBRE ===== */
+.envelope{
+    width:320px;
+    height:220px;
+    background:#e91e63;
+    border-radius:10px;
+    position:relative;
+    cursor:pointer;
+}
+.envelope::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#ff6f91;
+    clip-path:polygon(0 0,100% 0,50% 50%);
+}
+.envelope span{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    color:white;
+}
+
+/* ===== CARTA ===== */
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    width:440px;
+    max-height:70vh;
+    overflow-y:auto;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.3);
+}
+.card h1,.card h2{color:#e91e63}
+.card p{line-height:1.7;color:#444}
+
+/* ===== BOTONES ===== */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-top:20px;
+}
+.yes{
+    background:linear-gradient(135deg,#ff4b7d,#e91e63);
+}
+.no{
+    background:#f2f2f2;
+    color:#333;
+}
+
+/* ===== RESPUESTA ===== */
+.response{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    color:#e91e63;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="screen" id="intro">
+    <div class="intro-box">
+        <h1>Hola Bebe💖</h1>
+        <div class="intro-text" id="typeText"></div>
+        <button class="btn" onclick="nextScreen('intro','envelope')">Continuar 💌</button>
+    </div>
+</div>
+
+<!-- SOBRE -->
+<div class="screen hidden" id="envelope">
+    <div class="envelope" onclick="nextScreen('envelope','letter')">
+        <span>Ábreme 💌</span>
+    </div>
+</div>
+
+<!-- CARTA -->
+<div class="screen hidden" id="letter">
+    <div class="card">
+        <h1>Para <span id="name">ESME</span> 💖</h1>
+        <p>
+            Desde que llegaste, los días se sienten distintos.
+            Las sonrisas aparecen sin aviso y los momentos
+            simples se vuelven especiales.
+        </p>
+        <p>
+            No sé en qué momento pasó, pero me di cuenta
+            de que pensar en ti se volvió parte de mi rutina favorita.
+        </p>
+        <button class="btn" onclick="nextScreen('letter','question')">Continuar 💘</button>
+    </div>
+</div>
+
+<!-- PREGUNTA -->
+<div class="screen hidden" id="question">
+    <div class="card">
+        <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+        <div class="buttons">
+            <button class="btn yes" onclick="sayYes()">Sí 💖</button>
+            <button class="btn no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+        </div>
+
+        <div class="response" id="response">
+            💕 Sabía que dirías que sí, te amo mucho mucho mucho 💕
+        </div>
+    </div>
+</div>
+
+<script>
+/* TEXTO INTRO */
+const text="Esto no es solo una página.\nEs un pequeño detalle hecho con cariño, solo para ti.";
+let i=0;
+function type(){
+    if(i<text.length){
+        typeText.innerHTML+=text[i]=="\n"?"<br>":text[i];
+        i++; setTimeout(type,50);
+    }
+}
+type();
+
+/* CAMBIO DE PANTALLA */
+function nextScreen(a,b){
+    document.getElementById(a).classList.add("hidden");
+    document.getElementById(b).classList.remove("hidden");
+}
+
+/* CORAZONES */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=15+Math.random()*25+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+},600);
+
+/* BOTÓN NO */
+function moveNo(){
+    const b=noBtn;
+    b.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*150-75}px)`;
+    b.textContent="¿Segura mi vida? 😳";
+}
+
+/* BOTÓN SÍ */
+function sayYes(){
+    response.style.display="block";
+    for(let i=0;i<25;i++){
+        const h=document.createElement("div");
+        h.textContent="💖";
+        h.style.position="absolute";
+        h.style.left="50%";
+        h.style.top="50%";
+        document.body.appendChild(h);
+        h.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${(Math.random()-0.5)*400}px,${(Math.random()-0.5)*400}px)`,opacity:0}
+        ],{duration:1200});
+        setTimeout(()=>h.remove(),1200);
+    }
+}
+</script>
+
+</body>
+</html>
